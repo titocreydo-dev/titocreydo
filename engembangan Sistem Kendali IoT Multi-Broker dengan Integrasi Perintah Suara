@@ -1,0 +1,462 @@
+{
+  "project_title": "Pengembangan Sistem Kendali IoT Multi-Broker dengan Integrasi Perintah Suara",
+  "prompt_type": "Generate complete web interface source code",
+  "language": "Indonesian",
+  "target_platform": "Google AI Studio",
+  "main_instruction": "Buatkan website dashboard IoT lengkap menggunakan HTML, CSS, JavaScript, Three.js, dan MQTT.js. Website harus dapat memantau dan mengendalikan ESP32 yang terhubung ke 3 MQTT broker berbeda. Website juga harus memiliki fitur voice command untuk mengontrol 4 relay dan membaca suhu serta kelembapan dari sensor DHT11/DHT22.",
+  "technology_stack": {
+    "frontend": [
+      "HTML5",
+      "CSS3",
+      "JavaScript ES6",
+      "Three.js",
+      "MQTT.js",
+      "Web Speech API",
+      "SpeechSynthesis API"
+    ],
+    "iot_protocol": "MQTT over WebSocket",
+    "visualization": "3D dashboard using Three.js",
+    "responsive_design": true
+  },
+  "hardware_system": {
+    "microcontroller": "ESP32 DevKit V1",
+    "sensor": "DHT11 atau DHT22",
+    "actuators": [
+      "Relay 1",
+      "Relay 2",
+      "Relay 3",
+      "Relay 4"
+    ],
+    "system_function": [
+      "Membaca suhu",
+      "Membaca kelembapan",
+      "Mengontrol 4 relay",
+      "Mengirim data sensor ke 3 MQTT broker",
+      "Menerima perintah relay dari 3 MQTT broker",
+      "Menjalankan mode kombinasi relay"
+    ]
+  },
+  "mqtt_brokers": [
+    {
+      "broker_id": "broker_1",
+      "broker_name": "Mosquitto",
+      "websocket_url": "wss://test.mosquitto.org:8081/mqtt",
+      "username": "",
+      "password": "",
+      "status_required": true
+    },
+    {
+      "broker_id": "broker_2",
+      "broker_name": "Flespi",
+      "websocket_url": "wss://mqtt.flespi.io:443",
+      "username": "ISI_TOKEN_FLESPI_DI_SINI",
+      "password": "",
+      "status_required": true
+    },
+    {
+      "broker_id": "broker_3",
+      "broker_name": "Akiro atau broker alternatif dari mqtt.org/software",
+      "websocket_url": "ISI_WEBSOCKET_URL_BROKER_3_DI_SINI",
+      "username": "ISI_USERNAME_JIKA_ADA",
+      "password": "ISI_PASSWORD_JIKA_ADA",
+      "status_required": true
+    }
+  ],
+  "mqtt_topics": {
+    "base_topic": "gusli/iot-multibroker",
+    "subscribe_topics_from_esp32": {
+      "sensor_data": "gusli/iot-multibroker/sensor",
+      "relay_status": "gusli/iot-multibroker/relay/status",
+      "device_status": "gusli/iot-multibroker/device/status",
+      "broker_status": "gusli/iot-multibroker/broker/status"
+    },
+    "publish_topics_to_esp32": {
+      "relay_1_control": "gusli/iot-multibroker/relay/1/set",
+      "relay_2_control": "gusli/iot-multibroker/relay/2/set",
+      "relay_3_control": "gusli/iot-multibroker/relay/3/set",
+      "relay_4_control": "gusli/iot-multibroker/relay/4/set",
+      "all_relay_control": "gusli/iot-multibroker/relay/all/set",
+      "mode_control": "gusli/iot-multibroker/mode/set"
+    }
+  },
+  "mqtt_payload_format": {
+    "sensor_payload_example": {
+      "temperature": 30.5,
+      "humidity": 75.2,
+      "timestamp": "2026-06-08 10:30:00"
+    },
+    "relay_status_payload_example": {
+      "relay1": "OFF",
+      "relay2": "ON",
+      "relay3": "OFF",
+      "relay4": "ON"
+    },
+    "relay_command_payload": [
+      "ON",
+      "OFF"
+    ],
+    "mode_command_payload": [
+      "LEFT_RIGHT",
+      "STROBE"
+    ]
+  },
+  "web_dashboard_features": {
+    "main_pages": [
+      {
+        "page_name": "Dashboard Utama",
+        "features": [
+          "Menampilkan suhu secara real-time",
+          "Menampilkan kelembapan secara real-time",
+          "Menampilkan status 4 relay",
+          "Menampilkan status koneksi 3 MQTT broker",
+          "Menampilkan status perangkat ESP32 online/offline",
+          "Menampilkan waktu pembaruan data terakhir"
+        ]
+      },
+      {
+        "page_name": "Kontrol Relay",
+        "features": [
+          "Tombol ON/OFF Relay 1",
+          "Tombol ON/OFF Relay 2",
+          "Tombol ON/OFF Relay 3",
+          "Tombol ON/OFF Relay 4",
+          "Tombol ON semua relay",
+          "Tombol OFF semua relay"
+        ]
+      },
+      {
+        "page_name": "Mode Kombinasi Relay",
+        "features": [
+          "Tombol mode kiri ke kanan",
+          "Tombol mode strobo",
+          "Animasi visual saat mode berjalan",
+          "Indikator mode aktif"
+        ]
+      },
+      {
+        "page_name": "Voice Command",
+        "features": [
+          "Tombol mulai mendengarkan suara",
+          "Menampilkan hasil teks dari suara pengguna",
+          "Mengubah perintah suara menjadi perintah MQTT",
+          "Membacakan suhu dan kelembapan menggunakan suara",
+          "Menampilkan log perintah suara"
+        ]
+      },
+      {
+        "page_name": "Log Aktivitas",
+        "features": [
+          "Menampilkan log koneksi broker",
+          "Menampilkan log data sensor masuk",
+          "Menampilkan log perintah relay",
+          "Menampilkan log voice command",
+          "Menampilkan error koneksi MQTT"
+        ]
+      }
+    ]
+  },
+  "three_js_visualization": {
+    "required": true,
+    "scene_description": "Buat tampilan 3D sederhana berupa miniatur sistem IoT. Tampilkan board ESP32 di tengah, sensor DHT di sisi kiri, 4 relay berjajar di sisi kanan, dan 3 node MQTT broker di bagian atas. Hubungkan semua komponen dengan garis 3D atau animasi aliran data.",
+    "objects": [
+      {
+        "object_name": "ESP32 Board",
+        "shape": "BoxGeometry",
+        "color": "dark blue",
+        "label": "ESP32"
+      },
+      {
+        "object_name": "DHT Sensor",
+        "shape": "BoxGeometry",
+        "color": "green",
+        "label": "DHT11/DHT22"
+      },
+      {
+        "object_name": "Relay 1",
+        "shape": "BoxGeometry",
+        "color_on": "yellow",
+        "color_off": "gray",
+        "label": "Relay 1"
+      },
+      {
+        "object_name": "Relay 2",
+        "shape": "BoxGeometry",
+        "color_on": "yellow",
+        "color_off": "gray",
+        "label": "Relay 2"
+      },
+      {
+        "object_name": "Relay 3",
+        "shape": "BoxGeometry",
+        "color_on": "yellow",
+        "color_off": "gray",
+        "label": "Relay 3"
+      },
+      {
+        "object_name": "Relay 4",
+        "shape": "BoxGeometry",
+        "color_on": "yellow",
+        "color_off": "gray",
+        "label": "Relay 4"
+      },
+      {
+        "object_name": "MQTT Broker 1",
+        "shape": "SphereGeometry",
+        "color_connected": "lime",
+        "color_disconnected": "red",
+        "label": "Broker 1"
+      },
+      {
+        "object_name": "MQTT Broker 2",
+        "shape": "SphereGeometry",
+        "color_connected": "lime",
+        "color_disconnected": "red",
+        "label": "Broker 2"
+      },
+      {
+        "object_name": "MQTT Broker 3",
+        "shape": "SphereGeometry",
+        "color_connected": "lime",
+        "color_disconnected": "red",
+        "label": "Broker 3"
+      }
+    ],
+    "animation_rules": [
+      "Jika relay ON, objek relay berubah warna menjadi kuning dan sedikit menyala.",
+      "Jika relay OFF, objek relay berubah warna menjadi abu-abu.",
+      "Jika broker terkoneksi, objek broker berwarna hijau.",
+      "Jika broker terputus, objek broker berwarna merah.",
+      "Saat data sensor diterima, tampilkan animasi partikel dari sensor DHT menuju ESP32.",
+      "Saat perintah relay dikirim, tampilkan animasi partikel dari broker menuju ESP32 lalu menuju relay.",
+      "Saat mode strobo aktif, semua objek relay berkedip ON/OFF.",
+      "Saat mode kiri ke kanan aktif, relay menyala bergantian dari Relay 1 sampai Relay 4."
+    ],
+    "camera": {
+      "type": "PerspectiveCamera",
+      "controls": "OrbitControls",
+      "default_position": {
+        "x": 0,
+        "y": 5,
+        "z": 10
+      }
+    }
+  },
+  "voice_command_requirements": {
+    "speech_recognition_language": "id-ID",
+    "speech_synthesis_language": "id-ID",
+    "commands": [
+      {
+        "voice_text": "nyalakan relay satu",
+        "mqtt_topic": "gusli/iot-multibroker/relay/1/set",
+        "mqtt_payload": "ON"
+      },
+      {
+        "voice_text": "matikan relay satu",
+        "mqtt_topic": "gusli/iot-multibroker/relay/1/set",
+        "mqtt_payload": "OFF"
+      },
+      {
+        "voice_text": "nyalakan relay dua",
+        "mqtt_topic": "gusli/iot-multibroker/relay/2/set",
+        "mqtt_payload": "ON"
+      },
+      {
+        "voice_text": "matikan relay dua",
+        "mqtt_topic": "gusli/iot-multibroker/relay/2/set",
+        "mqtt_payload": "OFF"
+      },
+      {
+        "voice_text": "nyalakan relay tiga",
+        "mqtt_topic": "gusli/iot-multibroker/relay/3/set",
+        "mqtt_payload": "ON"
+      },
+      {
+        "voice_text": "matikan relay tiga",
+        "mqtt_topic": "gusli/iot-multibroker/relay/3/set",
+        "mqtt_payload": "OFF"
+      },
+      {
+        "voice_text": "nyalakan relay empat",
+        "mqtt_topic": "gusli/iot-multibroker/relay/4/set",
+        "mqtt_payload": "ON"
+      },
+      {
+        "voice_text": "matikan relay empat",
+        "mqtt_topic": "gusli/iot-multibroker/relay/4/set",
+        "mqtt_payload": "OFF"
+      },
+      {
+        "voice_text": "nyalakan semua relay",
+        "mqtt_topic": "gusli/iot-multibroker/relay/all/set",
+        "mqtt_payload": "ON"
+      },
+      {
+        "voice_text": "matikan semua relay",
+        "mqtt_topic": "gusli/iot-multibroker/relay/all/set",
+        "mqtt_payload": "OFF"
+      },
+      {
+        "voice_text": "jalankan mode kiri ke kanan",
+        "mqtt_topic": "gusli/iot-multibroker/mode/set",
+        "mqtt_payload": "LEFT_RIGHT"
+      },
+      {
+        "voice_text": "jalankan mode strobo",
+        "mqtt_topic": "gusli/iot-multibroker/mode/set",
+        "mqtt_payload": "STROBE"
+      },
+      {
+        "voice_text": "berapa suhu sekarang",
+        "action": "speak_temperature"
+      },
+      {
+        "voice_text": "berapa kelembapan sekarang",
+        "action": "speak_humidity"
+      },
+      {
+        "voice_text": "berapa suhu dan kelembapan sekarang",
+        "action": "speak_temperature_and_humidity"
+      }
+    ],
+    "speech_response_examples": [
+      "Suhu saat ini adalah 30 derajat Celsius.",
+      "Kelembapan saat ini adalah 75 persen.",
+      "Relay satu berhasil dinyalakan.",
+      "Relay dua berhasil dimatikan.",
+      "Mode strobo sedang dijalankan."
+    ]
+  },
+  "ui_design_requirements": {
+    "theme": "modern dark IoT dashboard",
+    "primary_color": "#00E5FF",
+    "secondary_color": "#7C4DFF",
+    "background_color": "#0B1020",
+    "card_color": "#151B2E",
+    "success_color": "#00FF88",
+    "danger_color": "#FF4D4D",
+    "warning_color": "#FFD166",
+    "font": "Poppins or Inter",
+    "layout": {
+      "desktop": "sidebar navigation with main dashboard content",
+      "mobile": "responsive stacked cards"
+    },
+    "components": [
+      "Header title",
+      "Broker connection cards",
+      "Sensor cards",
+      "Relay control cards",
+      "3D visualization canvas",
+      "Voice command panel",
+      "Mode control panel",
+      "Activity log panel"
+    ]
+  },
+  "functional_requirements": [
+    "Website harus otomatis mencoba koneksi ke 3 MQTT broker saat halaman dibuka.",
+    "Website harus menampilkan status connected atau disconnected untuk masing-masing broker.",
+    "Website harus subscribe topic sensor, status relay, status perangkat, dan status broker.",
+    "Website harus bisa publish perintah ON/OFF ke relay 1 sampai relay 4.",
+    "Website harus bisa publish perintah ON/OFF ke semua relay.",
+    "Website harus bisa publish perintah mode LEFT_RIGHT dan STROBE.",
+    "Website harus bisa menerima data sensor berbentuk JSON.",
+    "Website harus memperbarui tampilan suhu dan kelembapan secara real-time.",
+    "Website harus memperbarui status relay secara real-time.",
+    "Website harus mengubah warna objek Three.js sesuai status relay dan broker.",
+    "Website harus memiliki fitur voice command bahasa Indonesia.",
+    "Website harus bisa membacakan nilai suhu dan kelembapan menggunakan suara.",
+    "Website harus menyimpan log aktivitas selama halaman dibuka.",
+    "Website harus tetap bisa berjalan meskipun salah satu broker terputus."
+  ],
+  "output_code_requirements": {
+    "generate_files": [
+      {
+        "file_name": "index.html",
+        "description": "Struktur utama halaman web dashboard"
+      },
+      {
+        "file_name": "style.css",
+        "description": "Desain tampilan dashboard modern responsif"
+      },
+      {
+        "file_name": "app.js",
+        "description": "Logika MQTT, kontrol relay, parsing payload, voice command, dan text-to-speech"
+      },
+      {
+        "file_name": "three-scene.js",
+        "description": "Kode visualisasi 3D menggunakan Three.js"
+      },
+      {
+        "file_name": "README.md",
+        "description": "Panduan penggunaan, konfigurasi broker, topic MQTT, dan cara menjalankan website"
+      }
+    ],
+    "code_style": [
+      "Kode harus rapi dan diberi komentar bahasa Indonesia.",
+      "Gunakan function yang terpisah untuk koneksi MQTT, publish command, update UI, update Three.js, dan voice command.",
+      "Jangan gabungkan semua kode dalam satu file jika tidak perlu.",
+      "Gunakan struktur folder yang jelas.",
+      "Pastikan kode dapat langsung dijalankan di browser modern."
+    ]
+  },
+  "folder_structure": {
+    "root": [
+      "index.html",
+      "README.md"
+    ],
+    "assets": [
+      "css/style.css",
+      "js/app.js",
+      "js/three-scene.js"
+    ]
+  },
+  "testing_scenarios": [
+    {
+      "test_name": "Koneksi 3 Broker",
+      "expected_result": "Dashboard menampilkan status connected untuk broker yang berhasil tersambung."
+    },
+    {
+      "test_name": "Monitoring Sensor",
+      "expected_result": "Nilai suhu dan kelembapan berubah saat ESP32 mengirim payload sensor."
+    },
+    {
+      "test_name": "Kontrol Relay Manual",
+      "expected_result": "Saat tombol ON/OFF ditekan, website mengirim payload MQTT ke topic relay yang sesuai."
+    },
+    {
+      "test_name": "Kontrol Semua Relay",
+      "expected_result": "Tombol ON semua dan OFF semua mengirim payload ke topic all relay."
+    },
+    {
+      "test_name": "Mode Kiri ke Kanan",
+      "expected_result": "Website mengirim payload LEFT_RIGHT dan animasi relay menyala bergantian."
+    },
+    {
+      "test_name": "Mode Strobo",
+      "expected_result": "Website mengirim payload STROBE dan animasi relay berkedip."
+    },
+    {
+      "test_name": "Voice Command Relay",
+      "expected_result": "Perintah suara seperti 'nyalakan relay satu' dikonversi menjadi publish MQTT."
+    },
+    {
+      "test_name": "Voice Command Sensor",
+      "expected_result": "Perintah 'berapa suhu sekarang' membuat website membacakan nilai suhu terbaru."
+    },
+    {
+      "test_name": "Three.js Visualization",
+      "expected_result": "Objek relay, broker, sensor, dan ESP32 tampil dalam bentuk 3D dan berubah sesuai data."
+    }
+  ],
+  "important_notes": [
+    "Jangan menggunakan HiveMQ dan EMQX.",
+    "Gunakan 3 MQTT broker berbeda.",
+    "Website harus menjadi satu dashboard terintegrasi, bukan tiga website terpisah.",
+    "Gunakan MQTT over WebSocket agar website browser bisa terhubung ke broker.",
+    "Gunakan Three.js untuk visualisasi 3D sistem IoT.",
+    "Gunakan Web Speech API untuk voice command.",
+    "Gunakan SpeechSynthesis API untuk membacakan suhu dan kelembapan.",
+    "Tambahkan komentar pada bagian penting kode.",
+    "Buat tampilan menarik untuk kebutuhan demonstrasi video tugas."
+  ],
+  "final_request": "Berdasarkan seluruh spesifikasi JSON ini, buatkan source code lengkap untuk web interface IoT Multi-Broker MQTT menggunakan HTML, CSS, JavaScript, Three.js, MQTT.js, voice command bahasa Indonesia, dan text-to-speech. Berikan kode dalam struktur file yang rapi dan siap dimasukkan ke repository GitHub."
+}
